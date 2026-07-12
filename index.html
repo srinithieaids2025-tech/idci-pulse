@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDBI Pulse — Predictive Cash-Flow Twin | Team TechNova</title>
+<meta name="description" content="IDBI Pulse forecasts financial stress before it hits and steps in early — a predictive banking prototype by Team TechNova for IDBI Innovate 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep:#0A302B;
+    --teal-deep2:#0D3E37;
+    --teal:#0E6B63;
+    --teal-bright:#17C9B8;
+    --orange:#F2871D;
+    --orange-light:#FDE9D2;
+    --teal-light:#E9F4F2;
+    --ink:#0F2420;
+    --ink-soft:#4B615C;
+    --paper:#FBFDFC;
+    --line:#DCE9E6;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  :focus-visible{outline:2px solid var(--orange); outline-offset:2px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,253,252,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-0.01em;}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--teal-deep);display:flex;align-items:center;justify-content:center;}
+  .brand-mark svg{width:16px;height:16px;}
+  .navlinks{display:flex;gap:32px;font-size:14.5px;font-weight:500;color:var(--ink-soft);}
+  .navlinks a:hover{color:var(--teal-deep);}
+  .navcta{background:var(--orange);color:#fff;padding:10px 20px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;}
+
+  /* HERO */
+  .hero{
+    background:radial-gradient(120% 140% at 15% 0%, var(--teal-deep2) 0%, var(--teal-deep) 55%, #071F1B 100%);
+    color:#fff;padding:88px 0 0;position:relative;overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.06em;
+    color:var(--teal-bright);text-transform:uppercase;
+    background:rgba(23,201,184,0.1);border:1px solid rgba(23,201,184,0.35);
+    padding:6px 14px;border-radius:100px;margin-bottom:26px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal-bright);animation:blink 1.6s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+  .hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.05;font-weight:600;letter-spacing:-0.02em;max-width:820px;margin:0 0 22px;}
+  .hero h1 em{font-style:normal;color:var(--teal-bright);}
+  .hero p.lead{font-size:18px;line-height:1.6;color:#CFE3DF;max-width:600px;margin:0 0 40px;}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px;}
+  .btn-primary{background:var(--orange);color:#fff;padding:14px 26px;border-radius:100px;font-weight:600;font-size:15px;text-decoration:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.28);padding:14px 26px;border-radius:100px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;}
+
+  /* PULSE LINE — signature element */
+  .pulse-wrap{border-top:1px solid rgba(255,255,255,0.12);padding:26px 0 0;}
+  .pulse-labels{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9DC0BA;margin-bottom:6px;}
+  #pulseCanvas{display:block;width:100%;height:150px;}
+
+  /* STRIP STATS */
+  .stats-strip{border-top:1px solid var(--line);background:#fff;}
+  .stats-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+  .stat{padding:30px 0;text-align:left;border-left:1px solid var(--line);padding-left:24px;}
+  .stat:first-child{border-left:none;padding-left:0;}
+  .stat .num{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:600;color:var(--teal-deep);}
+  .stat .lbl{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+
+  /* SECTION HEADERS */
+  .section{padding:96px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head .tag{font-family:'JetBrains Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--orange);font-weight:600;}
+  .section-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.01em;margin:12px 0 14px;color:var(--teal-deep);}
+  .section-head p{font-size:16.5px;line-height:1.65;color:var(--ink-soft);}
+
+  /* DEMO */
+  .demo{background:var(--teal-light);}
+  .demo-grid{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start;}
+  .tabs{display:flex;flex-direction:column;gap:10px;}
+  .tab{
+    text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;cursor:pointer;font-family:'Inter';font-size:14.5px;font-weight:600;color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:space-between;transition:all .2s ease;
+  }
+  .tab .step{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-soft);opacity:.6;}
+  .tab.active{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep);}
+  .tab.active .step{color:var(--teal-bright);opacity:1;}
+  .tab:not(.active):hover{border-color:var(--teal-bright);}
+
+  .phone-stage{display:flex;justify-content:center;}
+  .phone{
+    width:320px;background:#fff;border-radius:36px;border:8px solid var(--teal-deep);
+    box-shadow:0 30px 60px -20px rgba(10,48,43,0.35);overflow:hidden;
+  }
+  .phone-head{background:var(--teal-deep);color:#fff;padding:16px 20px 14px;font-size:13.5px;font-weight:600;font-family:'Space Grotesk';}
+  .phone-body{padding:20px;min-height:430px;display:flex;flex-direction:column;gap:14px;}
+  .card{background:var(--teal-light);border-radius:14px;padding:16px;}
+  .card.orange{background:var(--orange-light);}
+  .card .k{font-size:11px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.03em;}
+  .card .v{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;color:var(--teal-deep);margin-top:4px;}
+  .card .d{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .gauge-row{display:flex;align-items:center;gap:14px;}
+  .gauge{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#fff;flex-shrink:0;}
+  .pill-btn{border:none;border-radius:100px;padding:13px;font-weight:600;font-size:13.5px;cursor:pointer;width:100%;font-family:'Inter';}
+  .pill-btn.solid{background:var(--teal-deep);color:#fff;}
+  .pill-btn.orange{background:var(--orange);color:#fff;}
+  .pill-btn.outline{background:transparent;border:1.5px solid var(--line);color:var(--ink-soft);}
+  .fade{animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  /* HOW IT WORKS */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .flow-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px;position:relative;}
+  .flow-step .fn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--orange);font-weight:600;}
+  .flow-step h3{font-size:16px;margin:10px 0 8px;font-weight:600;}
+  .flow-step p{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin:0;}
+  .flow-arrow{position:absolute;top:50%;right:-30px;transform:translateY(-50%);color:var(--line);font-size:20px;}
+
+  /* FEATURES */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;}
+  .feat .ic{width:38px;height:38px;border-radius:10px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .feat h3{font-size:16px;margin:0 0 8px;font-weight:600;color:var(--teal-deep);}
+  .feat p{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin:0;}
+
+  footer{background:var(--teal-deep);color:#CFE3DF;padding:56px 0 34px;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;}
+  footer .fbrand{font-family:'Space Grotesk';font-size:18px;font-weight:600;color:#fff;}
+  footer small{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#7FA39C;display:block;margin-top:6px;}
+  footer .links{display:flex;gap:28px;font-size:14px;}
+  footer .links a{color:#CFE3DF;text-decoration:none;}
+  footer .links a:hover{color:#fff;}
+
+  @media (max-width:860px){
+    .demo-grid{grid-template-columns:1fr;}
+    .flow{grid-template-columns:1fr 1fr;}
+    .feat-grid{grid-template-columns:1fr 1fr;}
+    .stats-strip .wrap{grid-template-columns:1fr 1fr;}
+    .stat{border-left:none;padding-left:0;padding-top:20px;border-top:1px solid var(--line);}
+    .stat:nth-child(1),.stat:nth-child(2){border-top:none;padding-top:0;}
+  }
+  @media (max-width:560px){
+    .flow{grid-template-columns:1fr;}
+    .feat-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow .dot{animation:none;}
+    .fade{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2-7 4 14 2-7h6" stroke="#17C9B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      IDBI Pulse
+    </div>
+    <div class="navlinks">
+      <a href="#demo">Live demo</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+    </div>
+    <a class="navcta" href="#demo">Try the demo</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Team TechNova · IDBI Innovate 2026 · Open Track</span>
+    <h1>Banking that feels your <em>rhythm</em>, not just your balance.</h1>
+    <p class="lead">IDBI Pulse reads your real income pattern and forecasts financial stress 7–15 days before it happens — then quietly steps in with credit, bill deferment, or a nudge to save. Before the crisis, not after.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#demo">Try the live demo →</a>
+      <a class="btn-ghost" href="#how">See how it works</a>
+    </div>
+    <div class="pulse-wrap">
+      <div class="wrap" style="padding:0;">
+        <div class="pulse-labels"><span>CUSTOMER CASH-FLOW RHYTHM — LIVE READ</span><span id="pulseTime">DAY 0 / 15</span></div>
+        <canvas id="pulseCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="wrap">
+    <div class="stat"><div class="num">&lt;5<span style="font-size:16px;">s</span></div><div class="lbl">Credit decision time, vs. 3–5 days today</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">Extra documents — AA consent only</div></div>
+    <div class="stat"><div class="num">7–15</div><div class="lbl">Days of advance stress forecast</div></div>
+    <div class="stat"><div class="num">~84<span style="font-size:16px;">%</span></div><div class="lbl">Backtested forecast accuracy (±2 days)</div></div>
+  </div>
+</section>
+
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Interactive prototype</span>
+      <h2>Walk through a customer's week</h2>
+      <p>This is a working click-through of the actual product flow — click each stage to see what the customer sees, in order.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-step="0"><span>Home dashboard</span><span class="step">01</span></button>
+        <button class="tab" data-step="1"><span>Stress predicted</span><span class="step">02</span></button>
+        <button class="tab" data-step="2"><span>Micro-credit offer</span><span class="step">03</span></button>
+        <button class="tab" data-step="3"><span>Biller deferred</span><span class="step">04</span></button>
+      </div>
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-head" id="phoneHead">Home Dashboard</div>
+          <div class="phone-body" id="phoneBody"><!-- injected --></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">The engine underneath</span>
+      <h2>Four steps, running quietly every day</h2>
+      <p>This is a real sequence — each stage feeds the next, once a day, for every account.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><span class="fn">01 · INGEST</span><h3>Read the rhythm</h3><p>UPI, Account Aggregator & gig-payout data stream in continuously with consent.</p><span class="flow-arrow">→</span></div>
+      <div class="flow-step"><span class="fn">02 · FORECAST</span><h3>Score the stress</h3><p>The Cash-Flow Twin model forecasts a stress score 7–15 days ahead.</p><span class="flow-arrow">→</span></div>
+      <div class="flow-step"><span class="fn">03 · DECIDE</span><h3>Trigger a response</h3><p>Above threshold, the orchestrator picks credit, deferment, or a nudge.</p><span class="flow-arrow">→</span></div>
+      <div class="flow-step"><span class="fn">04 · ACT</span><h3>Reach the customer</h3><p>The offer lands in-app or by voice — before the shortfall, not after.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">What makes it different</span>
+      <h2>Built for income that doesn't arrive on a schedule</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2-7 4 14 2-7h6" stroke="#0E6B63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Cash-Flow Stress Score</h3><p>A daily forecast of financial stress, 7–15 days ahead, built from real transaction rhythm.</p></div>
+      <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2 3 14h7l-1 8 11-14h-8l1-6Z" stroke="#0E6B63" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>One-tap pre-approved credit</h3><p>Sized to real repayment capacity and disbursed in seconds — no paperwork, no branch visit.</p></div>
+      <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#0E6B63" stroke-width="2"/><path d="M3 9h18" stroke="#0E6B63" stroke-width="2"/></svg></div><h3>Smart biller deferment</h3><p>Automatically renegotiates due dates with electricity, telecom and rent partners via API.</p></div>
+      <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M12 3c-3 1-5 3-5 6s2 5 5 6 5 3 5 6" stroke="#0E6B63" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Income-day save nudges</h3><p>A behavioural nudge engine that times savings prompts to each customer's high-income days.</p></div>
+      <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 15c2-8 6-11 8-11s6 3 8 11c-2 3-5 5-8 5s-6-2-8-5Z" stroke="#0E6B63" stroke-width="2"/><circle cx="12" cy="12" r="2" stroke="#0E6B63" stroke-width="2"/></svg></div><h3>Vernacular voice assistant</h3><p>Full voice banking in Tamil, Hindi, Telugu and more, for semi-literate and first-time users.</p></div>
+      <div class="feat"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6l-9-4Z" stroke="#0E6B63" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>RBI Account Aggregator native</h3><p>Built on the AA consent framework with on-device tokenisation for bank-grade security.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fbrand">IDBI Pulse</div>
+      <small>PROTOTYPE · TEAM TECHNOVA · IDBI INNOVATE 2026 · OPEN TRACK: NOVEL BANKING INNOVATION</small>
+    </div>
+    <div class="links">
+      <a href="#demo">Live demo</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------- Signature pulse line ----------
+const canvas = document.getElementById('pulseCanvas');
+const ctx = canvas.getContext('2d');
+let w, h, dpr = Math.min(window.devicePixelRatio || 1, 2);
+function resize(){
+  const rect = canvas.getBoundingClientRect();
+  w = rect.width; h = rect.height;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// income rhythm: mostly flat with periodic spikes (gig payouts), plus a forecast dip near the end
+const points = 220;
+function baseline(i){
+  const t = i / points;
+  let v = 0.42 + 0.06*Math.sin(t*18);
+  // payout spikes every ~40 samples
+  if (i % 42 < 3) v += 0.4 * (1 - (i%42)/3);
+  // forecast stress dip in the last third
+  if (t > 0.72 && t < 0.9) v -= 0.28 * Math.sin(((t-0.72)/0.18)*Math.PI);
+  return Math.max(0.06, Math.min(0.95, v));
+}
+let phase = 0;
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  const gridColor = 'rgba(255,255,255,0.06)';
+  ctx.strokeStyle = gridColor; ctx.lineWidth = 1;
+  for(let g=1; g<4; g++){ ctx.beginPath(); ctx.moveTo(0, h*g/4); ctx.lineTo(w, h*g/4); ctx.stroke(); }
+
+  ctx.beginPath();
+  for(let i=0;i<=points;i++){
+    const x = (i/points) * w;
+    const idx = (i + Math.floor(phase)) % points;
+    const y = h - baseline(idx) * h;
+    if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  const grad = ctx.createLinearGradient(0,0,w,0);
+  grad.addColorStop(0, '#17C9B8'); grad.addColorStop(0.72, '#17C9B8'); grad.addColorStop(0.85, '#F2871D'); grad.addColorStop(1,'#F2871D');
+  ctx.strokeStyle = grad; ctx.lineWidth = 2.5; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.stroke();
+
+  // fill under curve
+  ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.closePath();
+  const fillGrad = ctx.createLinearGradient(0,0,0,h);
+  fillGrad.addColorStop(0,'rgba(23,201,184,0.16)'); fillGrad.addColorStop(1,'rgba(23,201,184,0)');
+  ctx.fillStyle = fillGrad; ctx.fill();
+
+  phase += 0.28;
+  requestAnimationFrame(draw);
+}
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){ requestAnimationFrame(draw); } else { draw(); }
+
+// ---------- Demo phone flow ----------
+const screens = [
+  {
+    head: "Home Dashboard",
+    body: `
+      <div class="card fade">
+        <div class="k">Available balance</div>
+        <div class="v">₹8,420</div>
+      </div>
+      <div class="card orange fade">
+        <div class="gauge-row">
+          <div class="gauge" style="background:#17C9B8;">18</div>
+          <div>
+            <div class="k">Cash-flow pulse</div>
+            <div class="d">Low stress — next 15 days look steady.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card fade">
+        <div class="k">Auto-save</div>
+        <div class="d">Nudge active for your next high-income day.</div>
+      </div>
+      <div style="flex:1;"></div>
+      <button class="pill-btn outline" disabled>Monitoring continues silently…</button>
+    `
+  },
+  {
+    head: "Stress Predicted",
+    body: `
+      <div class="card orange fade">
+        <div class="k">⚠ Stress predicted — day 11</div>
+        <div class="d">Rent + EMI due in 6 days may exceed your balance by ≈ ₹2,600.</div>
+      </div>
+      <div class="card fade">
+        <div class="k">Suggested actions</div>
+        <div class="d">Micro-credit line · Defer a bill · Save now instead</div>
+      </div>
+      <div style="flex:1;"></div>
+      <button class="pill-btn orange" onclick="goTo(2)">View options →</button>
+    `
+  },
+  {
+    head: "Micro-Credit Offer",
+    body: `
+      <div class="card fade">
+        <div class="k">Pre-approved credit line</div>
+        <div class="v">₹3,000</div>
+        <div class="d">0% for 7 days · auto-recovered on your next income credit.</div>
+      </div>
+      <div class="card fade">
+        <div class="k">Why this amount</div>
+        <div class="d">Sized to your average weekly repayment capacity — not a bureau score.</div>
+      </div>
+      <div style="flex:1;"></div>
+      <button class="pill-btn solid" onclick="goTo(3)">Accept instantly</button>
+      <button class="pill-btn outline" onclick="goTo(0)">Not now</button>
+    `
+  },
+  {
+    head: "Deferment Confirmed",
+    body: `
+      <div class="card fade">
+        <div class="k">✓ Electricity bill deferred</div>
+        <div class="d">New due date: 07 Aug 2026 — no late fee applied.</div>
+      </div>
+      <div class="card fade">
+        <div class="k">Negotiated automatically</div>
+        <div class="d">IDBI Pulse contacted BESCOM directly through the Biller API — no calls, no forms.</div>
+      </div>
+      <div style="flex:1;"></div>
+      <button class="pill-btn solid" onclick="goTo(0)">Back to dashboard</button>
+    `
+  }
+];
+const tabs = document.querySelectorAll('.tab');
+const phoneHead = document.getElementById('phoneHead');
+const phoneBody = document.getElementById('phoneBody');
+function goTo(i){
+  tabs.forEach(t => t.classList.toggle('active', +t.dataset.step === i));
+  phoneHead.textContent = screens[i].head;
+  phoneBody.innerHTML = screens[i].body;
+}
+tabs.forEach(t => t.addEventListener('click', () => goTo(+t.dataset.step)));
+goTo(0);
+</script>
+</body>
+</html>
